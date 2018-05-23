@@ -46,5 +46,11 @@ db.createCollection("blocks");
 db.blocks.createIndex( {"block_id": 1, "block_hash":1, "block_parent_hash": 1}, {unique: true});
 
 db.createCollection("accounts");
-db.accounts.createIndex({"address": 1}, {unique: true});
+db.blocks.createIndex({"address": 1}, {unique: true});
+
+db.contracts.createIndex({contract_desc: 1})
+db.contracts.createIndex({owner_address: 1})
+db.contracts.createIndex({to_address: 1})
+
+db.accounts.createIndex({address: 1})
 ```
