@@ -36,9 +36,11 @@ sudo service mongod restart
 
 
 
-############################
-#### INDEXES AND STUFF #####
-############################
+# connect to db with user and set up indexes
+mongo --host 127.0.0.1:27017 -u tronwatch -p ""
+
+# INDEXES AND STUFF
+
 ```
 db.createCollection("blocks");
 db.blocks.createIndex( {"block_id": 1, "block_hash":1, "block_parent_hash": 1}, {unique: true});
